@@ -1,83 +1,113 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { InquiryForm } from "@/components/InquiryForm";
+import { Reveal } from "@/components/site/Reveal";
+import { useState } from "react";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Jenkins Family Office GmbH" },
-      { name: "description", content: "Confidential inquiries to Jenkins Family Office GmbH. Brügglistrasse 2, 8852 Altendorf, Switzerland." },
-      { property: "og:title", content: "Contact — Jenkins Family Office" },
-      { property: "og:description", content: "Confidential inquiries — Brügglistrasse 2, 8852 Altendorf, Switzerland." },
+      { title: "Private Enquiry — Dalmia Family Office Trust" },
+      { name: "description", content: "Reach the Dalmia Family Office Trust in New Delhi. Conversations begin in confidence." },
+      { property: "og:title", content: "Private Enquiry — Dalmia Family Office Trust" },
+      { property: "og:description", content: "Narain Manzil, 23 Barakhamba Road, New Delhi." },
     ],
+    links: [{ rel: "canonical", href: "/contact" }],
   }),
   component: ContactPage,
 });
 
 function ContactPage() {
+  const [sent, setSent] = useState(false);
+
   return (
     <>
-      <section className="max-w-7xl mx-auto px-6 pt-32 pb-20 animate-fade-up">
-        <div className="max-w-[850px] space-y-10">
-          <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em]">
-            (Engagement)
-          </span>
-          <h1 className="text-5xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.0] text-balance">
-            Inquiries are received in confidence.
+      <section className="mx-auto max-w-[1480px] px-6 pb-24 pt-44 md:px-12 md:pt-56">
+        <Reveal><p className="eyebrow">Private Enquiry</p></Reveal>
+        <Reveal delay={100}>
+          <h1 className="display mt-8 max-w-5xl text-6xl md:text-[8rem]">
+            In <em className="italic font-light text-[var(--gold)]">confidence,</em><br />always.
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-pretty max-w-[60ch]">
-            We respond personally to every approach. Submit a short context below — a principal will respond within two Swiss business days.
-          </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="bg-stone-surface py-24 border-y border-border">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12">
-          <div className="md:col-span-7">
-            <h2 className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em] mb-6">
-              Private Inquiry
-            </h2>
-            <InquiryForm />
+      <section className="mx-auto max-w-[1480px] px-6 pb-32 md:px-12">
+        <div className="grid gap-20 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Reveal><p className="eyebrow">Office</p></Reveal>
+            <Reveal delay={100}>
+              <p className="mt-6 font-serif text-2xl leading-snug md:text-3xl">
+                Narain Manzil<br />
+                23 Barakhamba Road<br />
+                New Delhi, India
+              </p>
+            </Reveal>
+            <Reveal delay={200}>
+              <div className="mt-12 space-y-8">
+                <div>
+                  <p className="eyebrow">Hours</p>
+                  <p className="mt-3 font-serif text-lg">By appointment, Monday to Friday</p>
+                </div>
+                <div>
+                  <p className="eyebrow">Mandate</p>
+                  <p className="mt-3 font-serif text-lg">Single Family Office — Established 2017</p>
+                </div>
+                <div>
+                  <p className="eyebrow">Discretion</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    The Trust does not solicit unsolicited proposals. Introductions are made through
+                    trusted intermediaries and existing partners of the family.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="md:col-span-5 md:border-l md:border-border md:pl-12 space-y-10">
-            <div>
-              <h2 className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em] mb-6">
-                Secure Channel
-              </h2>
-              <a
-                href="mailto:inquiry@jenkins-fo.ch"
-                className="text-2xl md:text-3xl font-display font-extrabold tracking-tight underline underline-offset-8 decoration-border hover:text-brand transition-colors break-all"
+          <div className="md:col-span-6 md:col-start-7">
+            <Reveal>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+                className="space-y-10"
               >
-                inquiry@jenkins-fo.ch
-              </a>
-            </div>
-            <div>
-              <h2 className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em] mb-6">
-                Registered Office
-              </h2>
-              <address className="not-italic text-xl md:text-2xl font-display font-bold tracking-tight leading-snug">
-                Brügglistrasse 2<br />
-                8852 Altendorf<br />
-                Canton of Schwyz, Switzerland
-              </address>
-            </div>
-            <div>
-              <h3 className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em] mb-4">
-                Engagement Protocol
-              </h3>
-              <ol className="space-y-4 text-muted-foreground">
-                <li className="flex gap-4"><span className="font-mono text-foreground text-sm">01</span><span>Initial inquiry by introduction or referral.</span></li>
-                <li className="flex gap-4"><span className="font-mono text-foreground text-sm">02</span><span>Mutual acquaintance call under NDA.</span></li>
-                <li className="flex gap-4"><span className="font-mono text-foreground text-sm">03</span><span>Mandate scoping at our Altendorf office.</span></li>
-                <li className="flex gap-4"><span className="font-mono text-foreground text-sm">04</span><span>Engagement letter and onboarding.</span></li>
-              </ol>
-            </div>
-            <div className="border-t border-border pt-6 text-xs text-muted-foreground leading-relaxed">
-              All correspondence is treated as confidential and processed in accordance with our <a href="/privacy" className="underline text-brand">Privacy Policy</a>. We do not market, sell or share inquiry data.
-            </div>
+                <Field label="Your Name" name="name" type="text" />
+                <Field label="Affiliation" name="affiliation" type="text" />
+                <Field label="Email" name="email" type="email" />
+                <div>
+                  <label className="eyebrow block">Subject of Enquiry</label>
+                  <textarea
+                    name="message"
+                    rows={5}
+                    required
+                    className="mt-4 w-full resize-none border-b border-border bg-transparent py-3 font-serif text-xl text-foreground placeholder-muted-foreground/50 outline-none transition-colors focus:border-[var(--gold)]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={sent}
+                  className="group flex items-center gap-4 border border-foreground bg-foreground px-10 py-5 text-[0.7rem] uppercase tracking-[0.32em] text-background transition-all hover:bg-transparent hover:text-foreground disabled:bg-[var(--gold)] disabled:border-[var(--gold)] disabled:text-[var(--ivory)]"
+                >
+                  {sent ? "Received — thank you" : "Submit in confidence"}
+                  {!sent && <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>}
+                </button>
+              </form>
+            </Reveal>
           </div>
         </div>
       </section>
     </>
+  );
+}
+
+function Field({ label, name, type }: { label: string; name: string; type: string }) {
+  return (
+    <div>
+      <label htmlFor={name} className="eyebrow block">{label}</label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required
+        className="mt-4 w-full border-b border-border bg-transparent py-3 font-serif text-xl text-foreground outline-none transition-colors focus:border-[var(--gold)]"
+      />
+    </div>
   );
 }

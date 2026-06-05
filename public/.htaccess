@@ -1,0 +1,28 @@
+# Hostinger / Apache static-site config for Dalmia Family Office Trust
+# Serves prerendered HTML for each route and falls back to index.html for
+# any unknown path (client-side router takes over).
+
+Options -MultiViews
+RewriteEngine On
+
+# Serve existing files / directories as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Try /<path>.html (prerendered page)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# Fallback to index.html (SPA hydration)
+RewriteRule ^ /index.html [L]
+
+# Long-cache hashed assets
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|ttf|otf|jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

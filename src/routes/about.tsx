@@ -1,90 +1,128 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import heritage from "@/assets/heritage.jpg";
+import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Jenkins Family Office GmbH" },
-      { name: "description", content: "Founded November 2025 in Altendorf, Canton of Schwyz. A Swiss limited liability company providing private asset advisory." },
-      { property: "og:title", content: "About — Jenkins Family Office" },
-      { property: "og:description", content: "A Swiss GmbH founded in 2025, headquartered in Altendorf, Canton of Schwyz." },
+      { title: "The House — Dalmia Family Office Trust" },
+      { name: "description", content: "Founded in 2017, the Dalmia Family Office Trust is a single-family office stewarding the wealth of one of India's prominent industrial families." },
+      { property: "og:title", content: "The House — Dalmia Family Office Trust" },
+      { property: "og:description", content: "A single-family office in New Delhi, heir to a century of Indian industry." },
     ],
+    links: [{ rel: "canonical", href: "/about" }],
   }),
   component: AboutPage,
 });
 
-const facts: Array<[string, string]> = [
-  ["Legal Form", "Gesellschaft mit beschränkter Haftung (GmbH)"],
-  ["Founded", "13 November 2025"],
-  ["Jurisdiction", "Canton of Schwyz, Switzerland"],
-  ["Registered Office", "Brügglistrasse 2, 8852 Altendorf"],
-  ["Mandate", "Private family asset advisory"],
-  ["Licensing", "Excludes activities requiring FINMA license"],
-];
-
 function AboutPage() {
   return (
     <>
-      <section className="max-w-7xl mx-auto px-6 pt-32 pb-24 animate-fade-up">
-        <div className="max-w-[850px] space-y-10">
-          <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em]">
-            (About the Firm)
-          </span>
-          <h1 className="text-5xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.0] text-balance">
-            A new Swiss firm with an old Swiss temperament.
+      <section className="mx-auto max-w-[1480px] px-6 pb-24 pt-44 md:px-12 md:pt-56">
+        <Reveal>
+          <p className="eyebrow">The House</p>
+        </Reveal>
+        <Reveal delay={100}>
+          <h1 className="display mt-8 max-w-5xl text-6xl md:text-[8rem]">
+            A family <em className="italic font-light text-[var(--gold)]">of industry,</em><br />
+            in service of itself.
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-pretty max-w-[60ch]">
-            Established in late 2025, Jenkins Family Office GmbH was formed to serve a single purpose: the careful stewardship of family capital across generations and geographies.
-          </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="bg-stone-surface py-24 md:py-32 border-y border-border">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 md:gap-24">
-          <div className="space-y-6">
-            <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em]">
-              (Profile)
-            </span>
-            <p className="text-lg leading-relaxed">
-              Jenkins Family Office GmbH operates under the rigorous standards of Swiss limited liability company law. The firm provides advisory and ancillary services related to the acquisition, management, and disposal of all categories of assets — domestic and foreign.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Based in Altendorf, the firm serves as a private vehicle for the oversight of multi-asset family holdings, bridging traditional wealth preservation with modern institutional agility.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              The Swiss commercial register records our establishment on 13 November 2025. We are, by design, at the beginning of a long arc — and we measure ourselves accordingly.
-            </p>
-          </div>
-          <div className="border-l border-border pl-8 md:pl-12 flex flex-col justify-center space-y-10">
-            <div>
-              <div className="text-5xl md:text-6xl font-display font-extrabold tracking-tighter">2025</div>
-              <div className="font-mono text-[10px] uppercase text-muted-foreground tracking-widest mt-2">Founding Year</div>
+      <section className="mx-auto max-w-[1480px] px-6 pb-32 md:px-12">
+        <div className="grid gap-16 md:grid-cols-12">
+          <Reveal className="md:col-span-5">
+            <div className="aspect-[4/3] overflow-hidden">
+              <img src={heritage} alt="Architectural detail" loading="lazy" width={1600} height={1200} className="h-full w-full object-cover" />
             </div>
-            <div>
-              <div className="text-5xl md:text-6xl font-display font-extrabold tracking-tighter">Altendorf</div>
-              <div className="font-mono text-[10px] uppercase text-muted-foreground tracking-widest mt-2">Jurisdiction: SZ, CH</div>
-            </div>
-            <div>
-              <div className="text-5xl md:text-6xl font-display font-extrabold tracking-tighter">GmbH</div>
-              <div className="font-mono text-[10px] uppercase text-muted-foreground tracking-widest mt-2">Legal Structure</div>
-            </div>
+          </Reveal>
+          <div className="md:col-span-6 md:col-start-7">
+            <Reveal>
+              <p className="eyebrow">Heritage</p>
+            </Reveal>
+            <Reveal delay={120}>
+              <p className="mt-6 font-serif text-3xl leading-snug md:text-4xl">
+                The Dalmia name is woven through the fabric of modern Indian industry — known
+                for the cement that built the country (Dalmia Bharat), and for enterprises in
+                sugar and allied sectors that have endured generations.
+              </p>
+            </Reveal>
+            <Reveal delay={220}>
+              <p className="mt-8 text-base leading-relaxed text-muted-foreground">
+                The Dalmia Family Office Trust was established in 2017 as the family's
+                principal vehicle for stewarding private wealth — a quiet, deliberate
+                counterpart to the operating businesses that bear the family's name.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-32">
-        <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.3em] block mb-12">
-          (Registry Facts)
-        </span>
-        <dl className="divide-y divide-border border-y border-border">
-          {facts.map(([k, v]) => (
-            <div key={k} className="grid grid-cols-1 md:grid-cols-12 gap-4 py-6">
-              <dt className="md:col-span-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                {k}
-              </dt>
-              <dd className="md:col-span-8 text-lg">{v}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* TIMELINE */}
+      <section className="bg-[var(--ivory)] border-y border-border">
+        <div className="mx-auto max-w-[1480px] px-6 py-32 md:px-12 md:py-44">
+          <Reveal>
+            <p className="eyebrow">Chronology</p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="display mt-6 text-4xl md:text-6xl">A century, in brief.</h2>
+          </Reveal>
+
+          <ol className="mt-20 space-y-px">
+            {[
+              { y: "1939", t: "Origins", d: "The Dalmia Group establishes itself in cement and sugar — among the earliest industrial enterprises of independent India." },
+              { y: "1979", t: "Generations", d: "The family business is restructured; new branches emerge across cement, refractories, and consumer industry." },
+              { y: "2010", t: "Dalmia Bharat", d: "The cement business takes its modern form as one of India's principal building materials companies." },
+              { y: "2017", t: "The Trust", d: "The Dalmia Family Office Trust is constituted in New Delhi to steward the family's private capital." },
+              { y: "Today", t: "A quiet ledger", d: "Eight years on, the Trust deploys patient capital across four disciplines and a handful of carefully chosen partners." },
+            ].map((e, i) => (
+              <Reveal key={e.y} delay={i * 80}>
+                <article className="grid grid-cols-12 items-baseline gap-6 border-b border-border py-8">
+                  <span className="col-span-12 md:col-span-2 font-serif text-3xl text-[var(--gold)]">{e.y}</span>
+                  <h3 className="col-span-12 md:col-span-3 font-serif text-2xl">{e.t}</h3>
+                  <p className="col-span-12 md:col-span-7 text-sm leading-relaxed text-muted-foreground">{e.d}</p>
+                </article>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* TRUSTEE */}
+      <section className="mx-auto max-w-[1480px] px-6 py-32 md:px-12 md:py-44">
+        <div className="grid gap-16 md:grid-cols-12">
+          <Reveal className="md:col-span-4">
+            <p className="eyebrow">Trustee</p>
+            <h2 className="display mt-6 text-4xl md:text-5xl">
+              Mridu Hari <em className="italic font-light">Dalmia.</em>
+            </h2>
+          </Reveal>
+          <div className="md:col-span-7 md:col-start-6">
+            <Reveal>
+              <p className="font-serif text-2xl leading-snug md:text-3xl">
+                Trustee of the Dalmia Family Office Trust. A custodian of the family's interests
+                across listed and private markets, and the principal point of conviction for all
+                investment decisions made in the Trust's name.
+              </p>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="mt-12 grid grid-cols-2 gap-10 border-t border-border pt-10">
+                <div>
+                  <p className="eyebrow">Office</p>
+                  <p className="mt-3 font-serif text-lg">New Delhi</p>
+                </div>
+                <div>
+                  <p className="eyebrow">Mandate</p>
+                  <p className="mt-3 font-serif text-lg">Single Family</p>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={200}>
+              <Link to="/contact" className="editorial-link mt-12">Request an introduction →</Link>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </>
   );
